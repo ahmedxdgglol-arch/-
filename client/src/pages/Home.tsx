@@ -2,6 +2,48 @@
 
 السؤال: أنت مراجع كود حذر. أصلح سبب الخطأ التالي في الملف، مع الحفاظ على السلوك العام. أعد الملف الكامل فقط داخل كتلة نصية واحدة، بلا شرح ولا Markdown. لا تضف أسراراً ولا تغيّر واجهة عامة دون ضرورة.
 
+طلب المستخدم المخصص (إن وُجد):
+Upgrade the studio into a true 1-Click Autonomous End-to-End Video Engine so that as soon as the user selects video specs, pastes a script, and chooses the scene count, the system automatically builds, animates, voices, edits, QA-tests, and exports a REAL dynamic multi-scene video with synced audio (never a frozen static image):
+
+1. 1-Click Full Auto-Production Trigger ("الإنتاج التلقائي الكامل بضغطة واحدة"):
+   - Add a **Scene Count Selector** (`عدد المشاهد`: `15 مشهد للشورت` / `30 مشهد` / `60-150 مشهد للحلقة الطويلة` / `تلقائي حسب السكريبت`) right beside Format (`9:16` / `16:9`), Quality (`1080p` / `720p`), and Duration.
+   - As soon as the user enters the script and clicks **"ابدأ الإنتاج والمونتاج الكامل تلقائياً"**, automatically split the script into the exact chosen scene count and run all stages sequentially (`0%` -> `100%`) without manual intervention.
+
+2. Eliminate Frozen Static Images — Render Real Dynamic Animated Scenes:
+   - Fix the export loop so it NEVER freezes on Scene 0 or draws a static brown rectangle. Iterate smoothly across ALL scenes (`0` to `N-1`) with continuous 30fps **Ken Burns zoom/pan camera motion**, 0.3s crossfade transitions, animated weather/particle overlays (rain, lightning, embers, dust), and synced `ctx.direction = 'rtl'` Arabic subtitles per scene.
+   - Fetch real AI illustrations per scene via `https://image.pollinations.ai/prompt/{encoded_prompt}?width=1080&height=1920&nologo=true&seed={i}` (`1920x1080` for 16:9) via CORS `fetch()` -> `createImageBitmap`, with a rich multi-layered animated Canvas fallback unique to each scene's environment and hand-inked **BEANIE** character.
+
+3. Sync Real Audible Arabic Voiceover + Foley SFX + Tension Music Into the Final Video:
+   - Generate real Arabic TTS speech audio per scene (via backend `/api/tts` or free Arabic TTS audio endpoint returning valid audio buffers) + Web Audio procedural foley SFX (`rain`, `thunder`, `heartbeat`, `wind`, `suspense drone`).
+   - Route ALL audio tracks into an `AudioContext` `MediaStreamDestination` merged directly into `MediaRecorder` (`[...canvasStream.getVideoTracks(), ...audioDest.stream.getAudioTracks()]`) so the exported file is a complete playable video with clear Arabic narration, sound effects, and motion.
+
+4. Autonomous AI Scene QA & Auto-Repair Before Export ("فحص المشاهد وإصلاح الأخطاء تلقائياً"):
+   - Before final rendering, run an automated **Gemini Supervisor QA Check** across all generated scenes: verify every scene has a valid visual frame (not blank/frozen), valid audio duration > 0, and proper RTL Arabic text; automatically regenerate any failed scene and fix errors before downloading the final video.
+
+Test a 15-scene script end-to-end in `pnpm build && pnpm start` to verify real motion, changing scenes, and audible Arabic audio inside the exported video, then publish.
+
+
+الخطأ:
+واجهة بطيئة: مهمة طويلة 110ms
+واجهة بطيئة: مهمة طويلة 434ms
+طلب fetch بطيء: 3031ms
+طلب fetch بطيء: 7271ms
+طلب fetch بطيء: 8210ms
+استجابة بطيئة: /api/media/audio (7273ms)
+واجهة بطيئة: مهمة طويلة 206ms
+تم تشغيل مولد صور BEANIE داخل المتصفح
+انتهت مهلة الطلب: /api/media/images
+طلب fetch بطيء: 2077ms
+استجابة بطيئة: /api/media/sfx (2080ms)
+خطأ غير معالج: Uncaught TypeError: Cannot read properties of undefined (reading 'width')
+
+المسار: client/src/pages/Home.tsx
+
+المصدر الحالي:
+تحليل المشرف المحلي: ركّز على خطاف واضح خلال أول 15 ثانية، وراجع الأرقام من مصدرين قبل النشر.
+
+السؤال: أنت مراجع كود حذر. أصلح سبب الخطأ التالي في الملف، مع الحفاظ على السلوك العام. أعد الملف الكامل فقط داخل كتلة نصية واحدة، بلا شرح ولا Markdown. لا تضف أسراراً ولا تغيّر واجهة عامة دون ضرورة.
+
 الخطأ:
 واجهة بطيئة: مهمة طويلة 139ms
 واجهة بطيئة: مهمة طويلة 378ms
