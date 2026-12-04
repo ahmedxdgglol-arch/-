@@ -1,3 +1,25 @@
+تحليل المشرف المحلي: ركّز على خطاف واضح خلال أول 15 ثانية، وراجع الأرقام من مصدرين قبل النشر.
+
+السؤال: أنت مراجع كود حذر. أصلح سبب الخطأ التالي في الملف، مع الحفاظ على السلوك العام. أعد الملف الكامل فقط داخل كتلة نصية واحدة، بلا شرح ولا Markdown. لا تضف أسراراً ولا تغيّر واجهة عامة دون ضرورة.
+
+طلب المستخدم المخصص (إن وُجد):
+CRITICAL RULE: Output ONLY 100% valid raw TypeScript/TSX code for `client/src/pages/Home.tsx`. NEVER output markdown fences (```), explanations, or Arabic text outside comments/strings.
+
+Upgrade `client/src/pages/Home.tsx` into a true 1-Click Autonomous End-to-End Video Engine:
+1. Add a **Scene Count Selector** (`15` / `30` / `60` / `Auto`) beside Format (`9:16` / `16:9`), Quality (`1080p` / `720p`), and Duration, plus a 1-Click **"ابدأ الإنتاج والمونتاج الكامل تلقائياً"** trigger.
+2. Fix the export loop so it NEVER freezes on Scene 0 or draws a static brown rectangle: iterate smoothly across ALL scenes (`0` to `scenes.length - 1`) with continuous 30fps **Ken Burns camera zoom/pan motion**, 0.3s crossfade transitions, animated weather particles, and changing RTL Arabic subtitles (`ctx.direction = 'rtl'`).
+3. Fetch real AI scene illustrations via `https://image.pollinations.ai/prompt/{encoded_prompt}?width=1080&height=1920&nologo=true&seed={i}` (`1920x1080` for 16:9) via CORS `fetch()` -> `createImageBitmap`, with a rich multi-layered animated Canvas scene fallback unique to each prompt and hand-inked **BEANIE** character.
+4. Generate real Arabic TTS speech audio per scene + Web Audio procedural foley SFX (`rain`, `thunder`, `heartbeat`, `wind`, `suspense drone`) and merge ALL audio tracks via `AudioContext.createMediaStreamDestination()` directly into `MediaRecorder` (`[...canvasStream.getVideoTracks(), ...audioDest.stream.getAudioTracks()]`) so the exported file plays clear Arabic narration and sound effects.
+5. Run an automated Gemini QA check across all scenes before export to verify valid visuals and audio > 0s, persist uploaded Skills in `localStorage` (`studio_persisted_skills_v1`) without ever overwriting them on reload, and keep the Self-Healing Debugger drawer closed by default.
+
+
+الخطأ:
+واجهة بطيئة: مهمة طويلة 158ms
+واجهة بطيئة: مهمة طويلة 286ms
+
+المسار: client/src/pages/Home.tsx
+
+المصدر الحالي:
 import { useEffect, useMemo, useState } from "react";
 import { startLogin } from "@/const";
 import { toast } from "sonner";
